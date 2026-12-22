@@ -1,2 +1,19 @@
-Error: http://localhost:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
 
+Running 12 tests using 1 worker
+
+  ✓   1 e2e/app.spec.ts:17:1 › flags a scam, names a tactic and gives advice (2.0s)
+  ✓   2 e2e/app.spec.ts:24:1 › does not flag an everyday message (1.7s)
+  ✓   3 e2e/app.spec.ts:29:1 › flags a “Hi Mum” family scam, the example used in Assessment 001 (1.7s)
+  ✓   4 e2e/app.spec.ts:34:1 › asks for a message when the box is empty (1.8s)
+requests during check: 0
+  ✓   5 e2e/app.spec.ts:40:3 › threat 1: message leaves the phone › a check makes no network requests and stores nothing (1.9s)
+  ✓   6 e2e/app.spec.ts:51:3 › threat 1: message leaves the phone › works with the phone offline (1.8s)
+blocked by policy: connect-src, script-src-elem, img-src
+  ✓   7 e2e/app.spec.ts:56:3 › threat 1: message leaves the phone › injected code cannot send the message to an attacker (2.2s)
+  ✓   8 e2e/app.spec.ts:75:1 › threat 2: a disguised scam is still caught (1.7s)
+  ✓   9 e2e/app.spec.ts:80:1 › threat 3: the report preview has no personal data (1.9s)
+  ✓  10 e2e/app.spec.ts:88:1 › a tampered model is refused (456ms)
+  ✓  11 e2e/app.spec.ts:94:1 › pasted HTML is shown as text, not run (1.8s)
+  ✓  12 e2e/app.spec.ts:99:1 › no automatic accessibility failures (WCAG 2.2 AA) (2.3s)
+
+  12 passed (22.9s)
