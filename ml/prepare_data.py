@@ -72,18 +72,20 @@ def load_scams():
 def main():
     os.makedirs(RAW, exist_ok=True); os.makedirs(WORK, exist_ok=True)
     parts = [load_uci(), load_nus(), load_scams(),
-             pd.DataFrame({"text": train_messages(), "label": "genuine", "source": "synthetic"})]
+             pd.DataFrame([{"text": t, "label": "genuine", "source": "synthetic_val" if h else "synthetic"} for t, h in train_messages()])]
     d = pd.concat(parts, ignore_index=True); d["prep"] = d.text.map(prepare)
     log = {"rows_loaded": len(d)}
     d = d[d.prep.str.len() > 5]
     # UK copies are kept in preference to others, so a duplicate can never end up in training
     d["uk"] = d.country.eq("GBR"); d = d.sort_values("uk", ascending=False).drop_duplicates("prep").reset_index(drop=True)
     log["rows_after_exact_dedup"] = len(d)
-    test_uk, rest = d[d.uk], d[~d.uk]
+    svc_val = d[d.source == "synthetic_val"]  # whole templates held out for choosing the threshold
+    test_uk, rest = d[d.uk], d[~d.uk & (d.source != "synthetic_val")]
     strat = rest.label + rest.source
     train, hold = train_test_split(rest, test_size=0.2, stratify=strat, random_state=SEED)
     val, test_gen = train_test_split(hold, test_size=0.5, stratify=hold.label + hold.source, random_state=SEED)
-    test_gen = test_gen[test_gen.source != "synthetic"]
+    test_gen = test_gen[~test_gen.source.str.startswith("synthetic")]
+    val = pd.concat([val[val.source != "synthetic"], svc_val])
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=1).fit(d.prep)
 
     def near(a, b, thr=0.85):  # mask of rows in a that nearly match any row in b

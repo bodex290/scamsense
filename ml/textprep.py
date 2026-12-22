@@ -39,8 +39,15 @@ def harden(text):
     return "".join(parts) + LEET_WORD.sub(_unleet, t[last:])
 
 
+# Phones type curly quotes and emoji; the public "genuine" corpora are too old to contain them, so a model
+# trained on the raw text treats an iPhone apostrophe as a scam signal. See results.json: iphone_check_*.
+PUNCT = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u2026": "..."})
+EMOJI = re.compile("[\u2190-\u21ff\u2300-\u27bf\u2b00-\u2bff\U0001f000-\U0001faff]")
+
+
 def canonicalise(text):
-    t = EMAIL.sub(" emailtoken ", text)
+    t = EMOJI.sub(" ", text.translate(PUNCT))
+    t = EMAIL.sub(" emailtoken ", t)
     t = URL.sub(" linktoken ", t)
     t = PHONE.sub(" phonetoken ", t)
     t = re.sub(r"[0-9]", "0", t)

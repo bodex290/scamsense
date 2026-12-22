@@ -2,7 +2,8 @@
 
 Why: public "genuine" SMS corpora are personal chat from before 2015. Without modern bank, delivery and
 appointment texts a model learns "sounds like a bank = scam". TRAIN and TEST wordings are different templates.
-TEST is a synthetic check only and is always reported separately from real data.
+TEST is a synthetic development check, always reported separately from real data. It was looked at while improving
+TRAIN, so it is NOT an unbiased final test: that needs real messages (see ml/data/real_service_TEMPLATE.csv).
 """
 import random
 
@@ -57,6 +58,70 @@ Your library books are due back {day}. Renew at {url}
 Your gym payment of {amt} didn't go through. Please speak to reception on your next visit.
 Your verification code is {code}. It expires in 10 minutes.
 Use {code} to sign in to your account. If you didn't request this you can ignore it.
+{bank}: thanks for calling us {day}. Rate your call from 1 to 5 by replying to this text.
+{bank}: your savings rate is changing to 3.9%. The new rate is in your app messages.
+{bank}: you've switched on spending notifications.
+{bank}: your cheque for {amt} has cleared.
+{bank}: we've cancelled your standing order to {name} as you asked.
+{bank}: your mortgage adviser {name} will ring you {day} at {time}.
+{bank}: your loan repayment of {amt} was collected {day}. Thank you.
+{bank}: your PIN reminder has been posted. We don't send PINs by text.
+You sent {amt} to {name} {day}. Reference: birthday.
+Payment received: {amt} from {name}.
+{courier}: we have your parcel and it's at our {place} depot. No action needed.
+{courier}: your parcel was handed to {name} at {time}.
+{courier}: there's a delay with your parcel from {shop}. We now expect it {day}.
+{courier}: your collection is booked for {day}. Please have the parcel ready by {time}.
+{shop}: your item is back in stock.
+{shop}: sorry, one item in your order is out of stock and hasn't been charged.
+{shop}: your sofa is being delivered {day}, our team will ring 30 minutes before.
+{shop}: your click and collect parcel goes back to the warehouse {day} if it's not picked up.
+{shop} sale starts {day}. Text STOP to end marketing messages.
+Your warranty claim with {shop} was approved. A courier will bring the replacement {day}.
+{place} Hospital: your scan is on {day} at {time}. Please don't eat for 6 hours before.
+{place} Hospital: your appointment has moved to {day} at {time}. Call us if that doesn't work.
+GP message: your repeat prescription was sent to {place} Pharmacy.
+You're due a blood pressure check. Call {place} Medical Centre to book one.
+Your dentist {name} is off sick, we need to move your appointment. Please ring the practice.
+Vaccination reminder for {name}: please call the surgery when convenient.
+{place} Nursery: photos day is {day}. Please return the consent form.
+School lunch account is low for {name}. Top up on the parent app.
+{name} was absent this morning. Please contact the school office.
+{place} Council: your parking permit has been renewed.
+{place} Council: garden waste collections restart {day}.
+{place} Library: the book you reserved is ready to pick up.
+{place} Council tax: your payment of {amt} was received, thank you.
+GOV.UK: your passport application has been received.
+HMRC: your new tax code will be on your next payslip.
+DVLA: your new driving licence has been posted.
+Jury service reminder: please arrive at {place} court at {time}.
+Water supply update: repairs in {place} are finished. Thanks for your patience.
+Your energy smart meter was read {day}. Your next bill is about {amt}.
+Gas safety visit: our engineer {name} will arrive {day} between {time} and {time}. They carry ID.
+Your internet is back up after today's fault in {place}. Sorry for the trouble.
+You have a new voicemail. Dial 121 to listen.
+You're roaming. Calls and texts are included in your plan while you're away.
+Your plan renews {day} at {amt}. Nothing to do.
+Your bus pass is ready to collect from {place} station.
+Flight update: gate changes to B14. Boarding starts {time}.
+Hotel {place}: your room is ready from {time}. Reception is open all night.
+Your car hire is booked from {day} {time} at {place}. Bring your licence.
+Your car is ready to pick up, the total is {amt}. We close at {time}. {place} Garage
+Cinema booking confirmed, {day} {time}, screen 4. Show this text on the door.
+Your interview at {place} is {day} at {time}. Ask for {name} at reception.
+Your timesheet for this week is due by {time} {day}. HR
+{place} Gym: classes are cancelled {day}.
+{place} Vets: Biscuit's booster is due this month. Give us a call.
+Your landlord has booked an inspection for {day} at {time}.
+Your estate agent {name} here, the seller accepted your offer! Call me when you can
+{name}: I've transferred {amt} for the tickets, tell me when it shows up
+Did you get my bank transfer? Sent {amt} last night
+What's your sort code and account number again? I owe you for lunch
+Please pay {name} {amt} for the football kit when you get a sec
+I lost my charger so my phone might die, back about {time}
+Got a new phone for my birthday! Still the same number x
+Can you ring me asap please, nothing bad
+Need your answer {day} about the holiday or we lose the price
 """.strip().splitlines()
 
 TEST = """
@@ -122,8 +187,9 @@ def fill(t, rng):
     return t
 
 
-def train_messages(per=14, seed=1):
-    r = random.Random(seed); return [fill(t, r) for t in TRAIN for _ in range(per)]
+def train_messages(per=20, seed=1):
+    """(message, held_out). Every sixth template goes to validation as a whole, so wording never crosses the split."""
+    r = random.Random(seed); return [(fill(t, r), i % 6 == 5) for i, t in enumerate(TRAIN) for _ in range(per)]
 
 
 def test_messages(seed=2):

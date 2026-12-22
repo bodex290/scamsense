@@ -10,10 +10,13 @@ LURES = ["authority", "time/urgency", "need and greed", "kindness", "herd", "dis
 def load(name): return pd.read_csv(f"{WORK}/{name}.csv", keep_default_na=False, na_values=[""])
 
 
-def pick_threshold(p_val, y_val, max_fpr=0.01):
-    """Lowest threshold that flags at most 1% of genuine validation messages. Chosen on validation data only."""
-    g = np.sort(p_val[y_val == "genuine"])
-    return float(max(0.05, np.nextafter(g[int(np.ceil(len(g) * (1 - max_fpr))) - 1], 2)))
+def pick_threshold(p_val, val, max_fpr=0.01, max_service_fpr=0.05):
+    """Lowest threshold that flags at most 1% of genuine personal messages AND at most 5% of service messages
+    written from held-out templates. Chosen on validation data only."""
+    def need(mask, fpr):
+        g = np.sort(p_val[mask]); return np.nextafter(g[int(np.ceil(len(g) * (1 - fpr))) - 1], 2)
+    svc = (val.source == "synthetic_val").values; gen = (val.label == "genuine").values & ~svc
+    return float(max(0.05, need(gen, max_fpr), need(svc, max_service_fpr)))
 
 
 def wilson(k, n, z=1.96):

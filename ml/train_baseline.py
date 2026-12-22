@@ -15,7 +15,7 @@ m = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=Tru
 k = list(m.classes_).index("scam")
 from textprep import prepare
 score = lambda ts: m.predict_proba([prepare(t) for t in ts])[:, k]
-thr = pick_threshold(m.predict_proba(va.prep)[:, k], va.label.values)
+thr = pick_threshold(m.predict_proba(va.prep)[:, k], va)
 save("retrained_baseline", report("TF-IDF retrained on modern scams", score, thr))
 uk = load("test_uk"); save("001_rule_tagger_lures", lure_scores(rule_lures(uk.text), uk[LURES].fillna(0).astype(int).values))
 d = json.load(open(f"{RESULTS}/results.json"))

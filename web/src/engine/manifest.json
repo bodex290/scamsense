@@ -1,0 +1,19 @@
+{
+  "name": "tiny-scratch",
+  "threshold": 0.8580909371376038,
+  "lureThresholds": [
+    0.2,
+    0.35,
+    0.6,
+    0.7,
+    0.25,
+    0.2,
+    0.2
+  ],
+  "maxLength": 96,
+  "bytes": 1737295,
+  "sha256": {
+    "model.onnx": "5ca08bfb417ec338314b49cbe429aeb0b30e3f6bd4c650e04860021f351050d7",
+    "vocab.txt": "074fbb9ff019ea38f445dd8873b47efe99525a911b26804cfef2e79ab285a84d"
+  }
+}
