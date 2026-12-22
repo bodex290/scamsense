@@ -1,0 +1,11 @@
+{
+  "rows_loaded":32438,
+  "rows_after_exact_dedup":27032,
+  "near_duplicates_removed_from_train":2398,
+  "near_duplicates_removed_from_val":15,
+  "train":"{('genuine', 'nus'): 4546, ('genuine', 'synthetic'): 335, ('genuine', 'uci'): 3476, ('scam', 'imc25'): 9873, ('spam', 'uci'): 476}",
+  "val":"{('genuine', 'nus'): 569, ('genuine', 'synthetic'): 42, ('genuine', 'uci'): 436, ('scam', 'imc25'): 1514, ('spam', 'uci'): 62}",
+  "test_uk":"{('scam', 'imc25'): 652}",
+  "test_general":"{('genuine', 'nus'): 568, ('genuine', 'uci'): 435, ('scam', 'imc25'): 1530, ('spam', 'uci'): 63}",
+  "test_service":"{('genuine', 'synthetic_test'): 40}"
+}
