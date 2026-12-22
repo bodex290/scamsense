@@ -8,13 +8,13 @@
       0.482
     ],
     "uk_scams_n": 652,
-    "genuine_false_alarm_rate": 0.005,
-    "genuine_false_alarms": 5,
-    "genuine_n": 1004,
-    "precision_on_test_mix": 0.983,
-    "f1_on_test_mix": 0.611,
-    "other_scam_recall": 0.533,
-    "old_spam_flagged_as_scam": 0.968,
+    "genuine_false_alarm_rate": 0.006,
+    "genuine_false_alarms": 6,
+    "genuine_n": 1005,
+    "precision_on_test_mix": 0.98,
+    "f1_on_test_mix": 0.61,
+    "other_scam_recall": 0.551,
+    "old_spam_flagged_as_scam": 0.952,
     "synthetic_service_false_alarms": "6/40",
     "uk_recall_by_type": {
       "banking": "62/218",
@@ -35,31 +35,32 @@
   },
   "retrained_baseline": {
     "model": "TF-IDF retrained on modern scams",
-    "threshold": 0.9408,
-    "uk_scam_recall": 0.885,
+    "threshold": 0.9449,
+    "uk_scam_recall": 0.877,
     "uk_scam_recall_ci95": [
-      0.858,
-      0.907
+      0.85,
+      0.9
     ],
     "uk_scams_n": 652,
     "genuine_false_alarm_rate": 0.0,
     "genuine_false_alarms": 0,
-    "genuine_n": 1004,
+    "genuine_n": 1005,
     "precision_on_test_mix": 1.0,
-    "f1_on_test_mix": 0.939,
-    "other_scam_recall": 0.895,
+    "f1_on_test_mix": 0.935,
+    "other_scam_recall": 0.874,
     "old_spam_flagged_as_scam": 0.0,
-    "synthetic_service_false_alarms": "3/40",
+    "synthetic_service_false_alarms": "4/40",
     "uk_recall_by_type": {
-      "banking": "206/218",
-      "delivery": "126/144",
-      "government": "120/143",
+      "banking": "205/218",
+      "delivery": "125/144",
+      "government": "119/143",
       "hey mum/dad": "5/10",
-      "others": "37/53",
+      "others": "35/53",
       "telecom": "83/84"
     },
     "_service_flagged": [
       "Lloyds alert: your balance has dropped below £20. Manage alerts in the app.",
+      "Hello from Nationwide. The change of address you asked for has been made.",
       "Your IKEA refund of £20 has been processed to your original payment method.",
       "Contract update: your monthly price changes to £12.50 from March. Details at www.example.org/track"
     ]
@@ -88,51 +89,48 @@
   },
   "tiny-scratch": {
     "model": "tiny-scratch",
-    "threshold": 0.8581,
-    "uk_scam_recall": 0.974,
+    "threshold": 0.8922,
+    "uk_scam_recall": 0.952,
     "uk_scam_recall_ci95": [
-      0.959,
-      0.984
+      0.933,
+      0.966
     ],
     "uk_scams_n": 652,
-    "genuine_false_alarm_rate": 0.0139,
-    "genuine_false_alarms": 14,
-    "genuine_n": 1004,
-    "precision_on_test_mix": 0.978,
-    "f1_on_test_mix": 0.976,
-    "other_scam_recall": 0.974,
-    "old_spam_flagged_as_scam": 0.081,
-    "synthetic_service_false_alarms": "9/40",
+    "genuine_false_alarm_rate": 0.005,
+    "genuine_false_alarms": 5,
+    "genuine_n": 1005,
+    "precision_on_test_mix": 0.992,
+    "f1_on_test_mix": 0.972,
+    "other_scam_recall": 0.937,
+    "old_spam_flagged_as_scam": 0.032,
+    "synthetic_service_false_alarms": "6/40",
     "uk_recall_by_type": {
-      "banking": "217/218",
-      "delivery": "142/144",
+      "banking": "214/218",
+      "delivery": "133/144",
       "government": "142/143",
-      "hey mum/dad": "5/10",
-      "others": "45/53",
+      "hey mum/dad": "7/10",
+      "others": "41/53",
       "telecom": "84/84"
     },
     "_service_flagged": [
       "Lloyds alert: your balance has dropped below £20. Manage alerts in the app.",
       "Barclays: we're closing our Bristol branch in June. See other ways to bank with us at www.example.org/track",
       "Hello from Nationwide. The change of address you asked for has been made.",
-      "Your IKEA refund of £20 has been processed to your original payment method.",
       "Reminder from HMRC: the Self Assessment deadline is 31 January. Search GOV.UK for help.",
       "Electricity will be off Saturday from 15:45 for planned work in your area. Call 105 for help.",
-      "Contract update: your monthly price changes to £12.50 from March. Details at www.example.org/track",
-      "Payslip for this month is now on the staff portal",
-      "Congratulations Chris! You passed your theory test. Bring your certificate to your practical."
+      "Payslip for this month is now on the staff portal"
     ],
     "lures": {
       "micro_f1": 0.839,
-      "macro_f1_supported": 0.72,
+      "macro_f1_supported": 0.781,
       "per_lure_f1": {
-        "authority": 0.967,
-        "time/urgency": 0.961,
-        "need and greed": 0.642,
-        "kindness": 0.5,
-        "herd": 0.25,
+        "authority": 0.96,
+        "time/urgency": 0.966,
+        "need and greed": 0.626,
+        "kindness": 0.846,
+        "herd": 0.222,
         "dishonesty": 0.0,
-        "distraction": 0.529
+        "distraction": 0.506
       },
       "support": {
         "authority": 598,
@@ -149,8 +147,8 @@
     "fp32_mb": 6.13,
     "int8_mb": 1.74,
     "vocab_kb": 51,
-    "latency_ms_median": 0.48,
-    "latency_ms_p95": 0.84,
+    "latency_ms_median": 0.42,
+    "latency_ms_p95": 0.65,
     "train_device": "cpu",
     "seed": 42
   },
@@ -159,33 +157,33 @@
     "n_scams": 652,
     "recall": {
       "none": {
-        "harden_off": 0.974,
-        "harden_on": 0.974
+        "harden_off": 0.952,
+        "harden_on": 0.952
       },
       "lookalike letters": {
-        "harden_off": 0.995,
-        "harden_on": 0.974
+        "harden_off": 0.989,
+        "harden_on": 0.952
       },
       "hidden characters": {
-        "harden_off": 0.974,
-        "harden_on": 0.974
+        "harden_off": 0.946,
+        "harden_on": 0.952
       },
       "spaced-out letters": {
-        "harden_off": 0.837,
-        "harden_on": 0.959
+        "harden_off": 0.862,
+        "harden_on": 0.931
       },
       "digits for letters": {
-        "harden_off": 0.681,
-        "harden_on": 0.962
+        "harden_off": 0.61,
+        "harden_on": 0.908
       },
       "all four mixed": {
-        "harden_off": 0.946,
-        "harden_on": 0.968
+        "harden_off": 0.91,
+        "harden_on": 0.945
       }
     },
     "genuine_false_alarm_rate": {
-      "harden_off": 0.0139,
-      "harden_on": 0.0139
+      "harden_off": 0.005,
+      "harden_on": 0.005
     }
   },
   "lures_always_guess_two_commonest": {
@@ -215,5 +213,11 @@
     "straight": 0.0094,
     "curly": 0.0613,
     "with_emoji": 0.0094
+  },
+  "iphone_check_tiny-scratch": {
+    "genuine_with_apostrophe": 196,
+    "straight": 0.0102,
+    "curly": 0.0102,
+    "with_emoji": 0.0102
   }
 }

@@ -16,6 +16,8 @@ a = ap.parse_args(); tiny = a.model == "tiny"; set_seed(a.seed); MAXLEN = 96
 short = {"tiny": "tiny-scratch", "nreimers/MiniLM-L6-H384-uncased": "minilm-l6", "distilbert-base-uncased": "distilbert"}.get(a.model, a.model.split("/")[-1])
 OUT = f"{HERE}/work/models/{short}"; os.makedirs(OUT, exist_ok=True); dev = "cuda" if torch.cuda.is_available() else "cpu"
 tr, va = load("train"), load("val")
+# "Hi Mum" scams are under 1% of the corpus but among the most relevant to APP fraud, so they are repeated.
+fam = tr[tr.scam_type == "hey mum/dad"]; tr = pd.concat([tr] + [fam] * 9, ignore_index=True)
 
 if tiny:
     from tokenizers import BertWordPieceTokenizer

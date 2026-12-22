@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { manifest, type Classifier } from './engine/classifier'
+import { manifest, type Result } from './engine/classifier'
 
 /** Open /?bench on a real phone to measure speed and download size. */
-export function Benchmark({ engine }: { engine: Classifier }) {
+export function Benchmark({ check }: { check: (m: string) => Promise<Result> }) {
   const [out, setOut] = useState('')
   async function run() {
     setOut('Running 200 checks…')
     const msg = 'Your parcel could not be delivered. Pay the £1.45 redelivery fee today at example.test or it will be returned to the sender.'
     const ms: number[] = []
-    for (let i = 0; i < 200; i++) ms.push((await engine.check(msg)).ms)
+    for (let i = 0; i < 200; i++) ms.push((await check(msg)).ms)
     ms.sort((a, b) => a - b)
     const files = performance.getEntriesByType('resource') as PerformanceResourceTiming[]
     const mb = (f: (r: PerformanceResourceTiming) => number) => (files.reduce((s, r) => s + f(r), 0) / 1e6).toFixed(1)

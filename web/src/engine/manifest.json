@@ -1,19 +1,19 @@
 {
   "name": "tiny-scratch",
-  "threshold": 0.8580909371376038,
+  "threshold": 0.8922207355499268,
   "lureThresholds": [
-    0.2,
-    0.35,
-    0.6,
-    0.7,
     0.25,
-    0.2,
-    0.2
+    0.25,
+    0.5,
+    0.7,
+    0.45,
+    0.45,
+    0.3
   ],
   "maxLength": 96,
-  "bytes": 1737295,
+  "bytes": 1737297,
   "sha256": {
-    "model.onnx": "5ca08bfb417ec338314b49cbe429aeb0b30e3f6bd4c650e04860021f351050d7",
-    "vocab.txt": "074fbb9ff019ea38f445dd8873b47efe99525a911b26804cfef2e79ab285a84d"
+    "model.onnx": "fcce7e349b894496ad2336c24136bca9168d85dd2962dff596d490e510d669ed",
+    "vocab.txt": "b06cbc9dace89c8957a79320a0bfcfef6666635903d81d0d2e510d6b056433ff"
   }
 }

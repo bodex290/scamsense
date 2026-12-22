@@ -26,6 +26,11 @@ test('does not flag an everyday message', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'No scam signs found' })).toBeVisible()
 })
 
+test('flags a “Hi Mum” family scam, the example used in Assessment 001', async ({ page }) => {
+  await open(page); await check(page, 'Hi mum, I smashed my phone and I’m using a friend’s. Can you text my new number 07700 900123 as soon as you can? It’s urgent x')
+  await expect(page.getByRole('heading', { name: 'Likely a scam' })).toBeVisible()
+})
+
 test('asks for a message when the box is empty', async ({ page }) => {
   await open(page); await page.getByRole('button', { name: 'Check message' }).click()
   await expect(page.getByText('Paste a message first.')).toBeVisible()

@@ -80,7 +80,7 @@ export default function App() {
             {r.verdict !== 'clear' && <Report key={checked!.text} text={checked!.text} result={r} />}
           </section>
         )}
-        {location.search.includes('bench') && status === 'ready' && <Benchmark engine={engine.current!} />}
+        {location.search.includes('bench') && status === 'ready' && <Benchmark check={(m) => engine.current!.check(m)} />}
       </main>
       <footer className="wrap">University proof of concept, not a finished safety product. It can be wrong in both directions.</footer>
     </>

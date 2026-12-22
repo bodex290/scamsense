@@ -1,11 +1,11 @@
-:root { --navy: #14213d; --ink: #1b2436; --muted: #4d586b; --line: #c9d1dc; --page: #f3f6f9; --focus: #0b5fff; --red: #a3182a; --amber: #7a4a00; --teal: #12645a; color-scheme: light; }
+:root { --navy: #14213d; --ink: #1b2436; --muted: #4d586b; --line: #c9d1dc; --page: #f3f6f9; --focus: #0b5fff; --red: #a3182a; --amber: #7a4a00; --slate: #3d4a60; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .wrap { width: 100%; max-width: 40rem; margin: 0 auto; padding: 0 1.125rem; }
 header { background: var(--navy); color: #fff; }
 .bar { display: flex; align-items: center; gap: .625rem; height: 3.5rem; }
 .brand { font-weight: 700; font-size: 1.125rem; }
-main { padding-top: 1.75rem; padding-bottom: 2rem; }
+main.wrap { padding-top: 1.75rem; padding-bottom: 2rem; }
 h1 { font-size: 1.875rem; line-height: 1.2; margin: 0 0 .5rem; color: var(--navy); text-wrap: balance; }
 .lead { margin: 0 0 1.5rem; color: var(--muted); }
 label { display: block; font-weight: 600; margin-bottom: .375rem; }
@@ -20,7 +20,7 @@ button:hover { background: #e3e9f1; } button.primary:hover { background: #24365f
 .examples { margin-top: 1.75rem; } .examples p { width: 100%; margin: 0; color: var(--muted); }
 .examples button { font-weight: 500; border-width: 1px; border-color: var(--muted); }
 .result { margin-top: 1.75rem; background: #fff; border: 2px solid var(--tone); border-radius: .75rem; overflow: hidden; padding: 0 1.125rem 1.125rem; }
-.scam { --tone: var(--red); } .unsure { --tone: var(--amber); } .clear { --tone: var(--teal); }
+.scam { --tone: var(--red); } .unsure { --tone: var(--amber); } .clear { --tone: var(--slate); }
 .result h2 { margin: 0 -1.125rem 1rem; padding: .75rem 1.125rem; background: var(--tone); color: #fff; font-size: 1.375rem; }
 .result h2:focus { outline: none; }
 .advice { font-size: 1.125rem; font-weight: 600; margin: 0 0 1rem; }
@@ -31,4 +31,4 @@ li .act { color: var(--muted); }
 .report { margin-top: .75rem; } .report p { margin: .75rem 0 .5rem; }
 pre { margin: 0; padding: .75rem; background: var(--page); border: 1px solid var(--line); border-radius: .375rem; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bench { margin-top: 2rem; } .bench pre { margin-top: .75rem; min-height: 9rem; }
-footer { padding-bottom: 2rem; color: var(--muted); font-size: .9375rem; }
+footer.wrap { padding-bottom: 2rem; color: var(--muted); font-size: .9375rem; }

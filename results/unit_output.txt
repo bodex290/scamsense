@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /home/claude/scamsense/web
+
+ ✓ tests/engine.test.ts > matches the Python training pipeline > Hi Mum, I've dropped my phone, this is … 5ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > Rоyal Mаil: pаy £1.45 at https://royalm… 2ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > Y​o​ur acc0unt is l0cked, call 0800 123… 0ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > U R G E N T your p.a.r.c.e.l is waiting 0ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > ＨＭＲＣ tax refund due, claim@example.com 0ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > Meet at 2pm? It's £50 & bring W1A ticke… 7ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > Café résumé naïve — “quoted” text… 24/7 1ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > Code 482913. Card ending 0412. 0ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > sort code 12-34-56 acc 12345678 1ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > <b>bold</b> www.example.org 0ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > 日本語 mixed text 0ms
+ ✓ tests/engine.test.ts > matches the Python training pipeline > a b c d e f 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > look-alike letters 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > hidden characters 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > spaced-out letters 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > digits for letters 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > leaves £50 alone 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > leaves 2pm alone 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > leaves W1A 1AA alone 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > leaves 07700 900123 alone 0ms
+ ✓ tests/engine.test.ts > harden undoes disguises > leaves https://a1b2c3.example/x0x alone 0ms
+ ✓ tests/engine.test.ts > opt-in report > keeps only the domain, the tactic and the week 0ms
+ ✓ tests/engine.test.ts > opt-in report > contains nothing that identifies a person 0ms
+ ✓ tests/engine.test.ts > model integrity > the bundled hash matches the file 10ms
+ ✓ tests/engine.test.ts > model integrity > rejects a file with one byte changed 8ms
+ ✓ tests/engine.test.ts > never picks a voice that sends text to a server 0ms
+ ✓ tests/engine.test.ts > names no tactics when the message looks clear 1ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  00:14:20
+   Duration  217ms (import 44%, tests 35%, transform 18%, worker 3%)
+

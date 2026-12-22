@@ -1,0 +1,9 @@
+none {'harden_off': 0.952, 'harden_on': 0.952} | FINAL REQUEST:DVLA Swansea have been trying to contact you, Click below for more informati
+lookalike letters {'harden_off': 0.989, 'harden_on': 0.952} | FINAL REQUEST:DVLA Swаnseа have been trуіng tо cоntaсt уоu, Cliсk belоw for morе informаtі
+hidden characters {'harden_off': 0.946, 'harden_on': 0.952} | F​I​N​A​L R​E​Q​U​E​S​T​:​D​V​L​A Swansea h​a​v​e b​e​e​n t​r​y​i​n​g to c​o​n​t​a​c​t you
+spaced-out letters {'harden_off': 0.862, 'harden_on': 0.931} | F I N A L R E Q U E S T : D V L A S w a n s e a h a v e b e e n trying to contact y o u , 
+digits for letters {'harden_off': 0.61, 'harden_on': 0.908} | FINAL REQUEST:DVLA Sw4n53a h4ve been try1ng to c0nt4ct y0u, Cl1ck b3l0w for more inf0rm4t1
+all four mixed {'harden_off': 0.91, 'harden_on': 0.945} | F I N A L REQUEST:DVLA Swansea hаvе b​e​e​n try1ng to cоntaсt y0u, C​l​i​c​k below for mor
+{'harden_off': 0.005, 'harden_on': 0.005}
+{'genuine_with_apostrophe': 196, 'straight': 0.0102, 'curly': 0.0102, 'with_emoji': 0.0102}
+exported tiny-scratch 12 cases
