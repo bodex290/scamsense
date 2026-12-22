@@ -29,7 +29,7 @@ All numbers come from `results/results.json`. Test scams are 652 real reports se
 
 | Model | UK scams caught | Genuine flagged | Synthetic service texts flagged | Size |
 |---|---|---|---|---|
-| Assessment 001 export | 44.3% | 0.5% | 6/40 | 0.45 MB |
+| Assessment 001 export | 44.3% | 0.6% | 6/40 | 0.45 MB |
 | TF-IDF, retrained | 87.7% | 0.0% | 4/40 | not exported |
 | Tiny transformer, from scratch (current demo) | 95.2% | 0.5% | 6/40 | 1.74 MB |
 | MiniLM-L6, DistilBERT | run the notebook | | | |
