@@ -1,0 +1,7 @@
+torch
+transformers
+onnx
+onnxruntime
+onnxscript
+scikit-learn
+pandas

@@ -1,0 +1,3 @@
+hash sent to the bank: ef03a7ae0c135a3e6bb6e0898460efc32a64aea33676b8b628bdc40ee1fe3dcc
+recovered number:      07700900123
+time taken:            24 seconds
