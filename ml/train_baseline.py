@@ -19,4 +19,5 @@ thr = pick_threshold(m.predict_proba(va.prep)[:, k], va)
 save("retrained_baseline", report("TF-IDF retrained on modern scams", score, thr))
 uk = load("test_uk"); save("001_rule_tagger_lures", lure_scores(rule_lures(uk.text), uk[LURES].fillna(0).astype(int).values))
 d = json.load(open(f"{RESULTS}/results.json"))
-for x in d.values(): print(json.dumps(x, indent=1, ensure_ascii=False))
+for k in ("001_exported_baseline", "retrained_baseline"):
+    if k in d: print(k, {a: d[k][a] for a in ("uk_scam_recall", "genuine_false_alarm_rate", "precision_on_test_mix", "synthetic_service_false_alarms")})

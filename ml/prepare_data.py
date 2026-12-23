@@ -27,8 +27,13 @@ def clone(url, name):
 def load_uci():
     p = f"{RAW}/sms.tsv"
     if not os.path.exists(p):
-        z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen("https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip").read()))
-        open(p, "wb").write(z.read("SMSSpamCollection"))
+        try:
+            z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen("https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip", timeout=60).read()))
+            data = z.read("SMSSpamCollection")
+        except Exception as e:  # the UCI site is sometimes down: same 5,574 messages from a public copy
+            print("UCI download failed, using the GitHub copy:", e)
+            data = urllib.request.urlopen("https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv", timeout=60).read()
+        open(p, "wb").write(data)
     d = pd.read_csv(p, sep="\t", header=None, names=["y", "text"], quoting=3)
     return pd.DataFrame({"text": d.text, "label": d.y.map({"ham": "genuine", "spam": "spam"}), "source": "uci"})
 
